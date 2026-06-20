@@ -1,0 +1,41 @@
+ion-content {
+  --background: var(--cor-fundo);
+  --padding-bottom: 0;
+
+  color: var(--cor-texto);
+}
+
+.content-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px 22px 50px;
+}
+
+.privacidade-topic {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--cor-verde-escuro);
+  margin: 28px 0 12px;
+
+  display: flex;
+  align-items: center;
+}
+
+.privacidade-section p {
+  margin-bottom: 14px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--cor-texto-secundario);
+}
+
+.privacidade-list {
+  list-style: disc;
+  margin-left: 25px;
+  padding-left: 0;
+  margin-bottom: 20px;
+
+  color: var(--cor-texto-secundario);
+  font-size: 15px;
+  line-height: 1.7;
+}

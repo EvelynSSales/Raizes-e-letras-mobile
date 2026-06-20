@@ -1,0 +1,92 @@
+<ion-content (ionScroll)="aoRolarPagina($event)" [scrollEvents]="true">
+
+  <div class="logo-container">
+    <img src="assets/logo.png" alt="Logo">
+  </div>
+
+  <!--header-->
+  <div class="topo-menu" (click)="voltarPagina()">
+    <i class="bi bi-arrow-left"></i>
+    <h2>Termos de Uso</h2>
+  </div>
+
+  <div class="linha"></div>
+
+  <p class="last-revised">
+    Última revisão: 06 de Junho de 2026
+  </p>
+
+  <div class="content-container">
+
+    <section class="terms-section">
+
+      <p>
+        Bem-vindo à plataforma Raízes e Letras, desenvolvida como parte de um projeto acadêmico. Ao utilizar o aplicativo, criar uma conta e acessar seus recursos, você concorda com estes Termos de Serviço.
+      </p>
+
+      <h2 class="term-topic">🌱 Idade mínima para uso</h2>
+      <p>
+        Os serviços do Raízes e Letras são indicados para usuários maiores de 13 anos. Caso seja identificado o uso por alguém abaixo dessa idade, a conta poderá ser encerrada.
+      </p>
+
+      <h2 class="term-topic">🌱 Você precisa de uma conta</h2>
+      <p>
+        Para utilizar os principais recursos do aplicativo, como biblioteca pessoal, favoritos e progresso de leitura, é necessário criar uma conta.
+      </p>
+
+      <p>
+        O usuário é responsável por manter seus dados de acesso em segurança e por todas as atividades realizadas em sua conta.
+      </p>
+
+      <h2 class="term-topic">🌱 Direitos autorais e serviços</h2>
+      <p>
+        Os conteúdos exibidos podem ser obtidos por meio de APIs externas e fontes públicas. O usuário deve utilizar a plataforma de forma responsável, respeitando direitos autorais e legislações aplicáveis.
+      </p>
+
+      <h2 class="term-topic">🌱 Funcionamento da leitura de arquivos</h2>
+      <p>
+        O aplicativo permite adicionar arquivos nos formatos EPUB e PDF à biblioteca pessoal do usuário. Arquivos EPUB podem ser lidos diretamente dentro do aplicativo, com suporte à exibição de texto, imagens e salvamento automático do progresso de leitura.
+      </p>
+
+      <p>
+        Arquivos em PDF podem precisar ser abertos em um leitor externo instalado no dispositivo. Como a leitura do PDF acontece fora do aplicativo, o progresso não é atualizado automaticamente. Nesses casos, o usuário poderá informar manualmente a página em que parou e o total de páginas do arquivo, permitindo que o aplicativo calcule e salve a porcentagem de leitura na biblioteca.
+      </p>
+
+      <p>
+        A exibição de textos, imagens, capas e formatações pode variar conforme a estrutura original do arquivo adicionado e a disponibilidade de informações fornecidas pelas fontes externas utilizadas.
+      </p>
+
+      <h2 class="term-topic">🌱 Desativação da conta</h2>
+      <p>
+        O usuário poderá solicitar a exclusão ou desativação da sua conta. O Raízes e Letras também poderá limitar ou encerrar o acesso caso haja uso inadequado da plataforma.
+      </p>
+
+      <h2 class="term-topic">🌱 Termos Gerais</h2>
+
+      <p>
+        <strong>Alterações.</strong> Estes Termos de Serviço podem ser atualizados periodicamente. O uso contínuo do aplicativo após alterações significa concordância com os novos termos.
+      </p>
+
+      <p>
+        <strong>Acordo integral.</strong> Estes termos constituem o acordo entre o usuário e o Raízes e Letras em relação ao uso dos serviços.
+      </p>
+
+      <p>
+        <strong>Responsabilidade.</strong> O usuário se compromete a utilizar a plataforma de maneira ética, segura e respeitosa.
+      </p>
+
+    </section>
+
+  </div>
+
+  <!-- scrollar pro topo --> 
+  <div
+    class="btn-topo"
+    *ngIf="mostrarBotaoTopo"
+    (click)="irParaTopo()">
+
+    <i class="bi bi-chevron-up"></i>
+
+  </div>
+
+</ion-content>

@@ -1,0 +1,101 @@
+<ion-content>
+
+  <div
+    class="leitor-container"
+    (touchstart)="iniciarToque($event)"
+    (touchend)="finalizarToque($event)">
+
+    <!-- header -->
+    <div class="leitor-topo" [class.oculto]="!controlesVisiveis">
+      <i class="bi bi-arrow-left" (click)="voltarPagina(); $event.stopPropagation()"></i>
+      <span class="leitor-titulo">{{ titulo }} - {{ autor }}</span>
+      <span class="leitor-progresso">{{ progresso }}%</span>
+    </div>
+
+    <div
+      class="leitor-conteudo"
+      [class.tela-cheia]="!controlesVisiveis"
+      [ngClass]="animacaoPagina"
+      (click)="alternarControles()">
+
+      <div *ngIf="carregandoLeitor" class="carregando">
+        <p>Carregando livro...</p>
+      </div>
+
+      <!-- texto da API -->
+      <div
+        *ngIf="!carregandoLeitor && modoTexto && paginas.length > 0"
+        class="pagina-container">
+
+        <p class="pagina-texto">{{ paginas[paginaAtual] }}</p>
+      </div>
+
+      <!-- EPUB local visual -->
+      <div
+        *ngIf="!carregandoLeitor && modoEpubVisual"
+        id="epub-viewer"
+        class="visual-container epub-viewer">
+      </div>
+
+      <!-- PDF local -->
+      <div
+        *ngIf="!carregandoLeitor && modoPdfVisual"
+        class="sem-texto pdf-aviso"
+        (click)="$event.stopPropagation()">
+
+        <p>Não consegui abrir o PDF automaticamente.</p>
+        <small>Verifique se há um leitor de PDF instalado no celular.</small>
+      </div>
+
+      <!-- fallback iframe API -->
+      <div
+        *ngIf="!carregandoLeitor && !modoTexto && !modoEpubVisual && !modoPdfVisual && urlIframe"
+        class="visual-container"
+        (click)="$event.stopPropagation()">
+
+        <iframe [src]="urlIframe | safe" width="100%" height="100%" frameborder="0"></iframe>
+      </div>
+
+      <div
+        *ngIf="!carregandoLeitor && !modoTexto && !modoEpubVisual && !modoPdfVisual && !urlIframe"
+        class="sem-texto">
+
+        <p>Não tenho texto disponível para este livro.</p>
+      </div>
+
+    </div>
+
+    <!-- controle das páginas -->
+    <div class="leitor-rodape" [class.oculto]="!controlesVisiveis">
+      <button
+        (click)="paginaAnterior(); $event.stopPropagation()"
+        [disabled]="modoPdfVisual || (modoTexto && paginaAtual === 0)"
+        class="btn-nav">
+
+        <i class="bi bi-chevron-left"></i>
+      </button>
+
+      <span class="pagina-info" *ngIf="modoTexto">
+        {{ paginaAtual + 1 }} / {{ totalPaginas }}
+      </span>
+
+      <span class="pagina-info" *ngIf="modoEpubVisual">
+        EPUB
+      </span>
+
+      <span class="pagina-info" *ngIf="modoPdfVisual">
+        PDF
+      </span>
+
+      <button
+        (click)="proximaPagina(); $event.stopPropagation()"
+        [disabled]="modoPdfVisual || (modoTexto && paginaAtual === totalPaginas - 1)"
+        class="btn-nav">
+
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+
+  </div>
+
+</ion-content>

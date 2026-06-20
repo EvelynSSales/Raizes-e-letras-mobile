@@ -1,0 +1,103 @@
+<ion-content (ionScroll)="aoRolarPagina($event)" [scrollEvents]="true">
+
+  <div class="logo-container">
+    <img src="assets/logo.png" alt="Logo">
+  </div>
+
+  <!--header-->
+  <div class="topo-menu" (click)="voltarPagina()">
+    <i class="bi bi-arrow-left"></i>
+    <h2>Pesquisar Livros</h2>
+  </div>
+
+  <div class="linha"></div>
+
+  <!--busca-->
+  <div class="busca-container">
+    <input
+      type="text"
+      placeholder="Buscar livro..."
+      [(ngModel)]="termoBusca"
+      (ngModelChange)="aoDigitar()">
+
+    <button (click)="buscarLivros()">
+      <i class="bi bi-search"></i>
+    </button>
+  </div>
+
+  <!-- carregando-->
+  <div class="carregando" *ngIf="carregando">
+    <p>Buscando livros...</p>
+  </div>
+
+  <!--resultados -->
+  <div class="resultados-container">
+
+    <div class="resultado-card" *ngFor="let livro of resultados">
+
+      <img
+        [src]="livro.capa"
+        alt="{{ livro.titulo }}"
+        onerror="this.src='assets/logo.png'">
+
+      <div class="resultado-info">
+        <h3>{{ livro.titulo }}</h3>
+        <p>{{ livro.autor }}</p>
+
+        <span *ngIf="livro.paginas">
+          {{ livro.paginas }} páginas
+        </span>
+
+        <button
+          class="btn-adicionar"
+          [disabled]="estaAdicionando(livro)"
+          (click)="adicionarLivro(livro)">
+          {{ estaAdicionando(livro) ? 'Preparando...' : '+ Adicionar à biblioteca' }}
+        </button>
+
+        <div class="barra-adicao" *ngIf="estaAdicionando(livro)">
+          <div
+            class="barra-adicao-progresso"
+            [style.width.%]="progressoAdicao">
+          </div>
+        </div>
+
+        <p class="mensagem-adicao" *ngIf="estaAdicionando(livro)">
+          {{ mensagemAdicao }}
+        </p>
+      </div>
+
+    </div>
+
+    <div class="sem-resultados" *ngIf="resultados.length === 0 && !carregando && termoBusca">
+      <p>Nenhum livro encontrado.</p>
+    </div>
+
+  </div>
+
+  <!--button bar-->
+  <div class="rodape">
+    <div class="icone-menu" (click)="abrirLendoAgora()">
+      <i class="bi bi-book"></i>
+    </div>
+
+    <div class="icone-menu" (click)="abrirInicio()">
+      <i class="bi bi-journal-bookmark-fill"></i>
+    </div>
+
+    <div class="icone-menu ativo">
+      <i class="bi bi-search"></i>
+    </div>
+  </div>
+
+  <!-- scrollar pro topo -->
+  <div
+    class="btn-topo"
+    *ngIf="mostrarBotaoTopo"
+    (click)="irParaTopo()">
+
+    <i class="bi bi-chevron-up"></i>
+
+  </div>
+
+</ion-content>

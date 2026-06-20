@@ -1,0 +1,15 @@
+{
+  "/api/gutenberg/**": {
+    "target": "https://www.gutenberg.org",
+    "pathRewrite": { "^/api/gutenberg": "" },
+    "changeOrigin": true,
+    "secure": true,
+    "logLevel": "debug"
+  },
+  "/api/openlibrary/**": {
+    "target": "https://openlibrary.org",
+    "pathRewrite": { "^/api/openlibrary": "" },
+    "changeOrigin": true,
+    "secure": true
+  }
+}

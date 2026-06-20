@@ -1,0 +1,86 @@
+<ion-content (ionScroll)="aoRolarPagina($event)" [scrollEvents]="true">
+
+  <div class="logo-container">
+    <img src="assets/logo.png" alt="Logo">
+  </div>
+
+  <!-- voltar -->
+  <div class="topo-menu" (click)="voltarPagina()">
+    <i class="bi bi-arrow-left"></i>
+    <h2>Concluídos</h2>
+  </div>
+
+  <div class="linha"></div>
+
+  <!-- lista concluidos -->
+  <div class="livros-container">
+
+    <div class="livro-card" *ngFor="let livro of concluidos">
+
+      <div
+        class="capa-livro"
+        (click)="abrirLivro(livro)"
+        [style.--capa-bg]="'url(' + livro.capa + ')'">
+
+        <img
+          [src]="livro.capa"
+          alt="{{ livro.titulo }}"
+          onerror="this.src='assets/logo.png'">
+      </div>
+
+      <div class="info-livro">
+        <span>{{ livro.progresso }}%</span>
+
+        <div class="acoes">
+          <i
+            class="bi"
+            [ngClass]="livro.favorito ? 'bi-heart-fill favorito' : 'bi-heart'"
+            (click)="$event.stopPropagation(); toggleFavorito(livro)">
+          </i>
+
+          <i
+            class="bi bi-three-dots-vertical"
+            (click)="abrirModal(livro)">
+          </i>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="sem-livro" *ngIf="concluidos.length === 0">
+      <p>Nenhum livro concluído ainda</p>
+    </div>
+
+  </div>
+
+  <!-- Modal remover livro -->
+  <div class="overlay" *ngIf="modalAberto" (click)="fecharModal()">
+
+    <div class="modal-opcoes" (click)="$event.stopPropagation()">
+
+      <div class="topo-modal">
+        <h2>Remover Livro</h2>
+
+        <i class="bi bi-x-lg" (click)="fecharModal()"></i>
+      </div>
+
+      <div class="modal-item remover" (click)="removerDaPagina()">
+        <i class="bi bi-arrow-counterclockwise"></i>
+        <span>Retornar para Lendo Agora</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- scrollar pro topo -->
+  <div
+    class="btn-topo"
+    *ngIf="mostrarBotaoTopo"
+    (click)="irParaTopo()">
+
+    <i class="bi bi-chevron-up"></i>
+
+  </div>
+
+</ion-content>

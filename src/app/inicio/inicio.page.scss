@@ -1,0 +1,456 @@
+//*header*//
+.topo {
+  padding: 5px 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--cor-texto);
+}
+
+.header i {
+  font-size: 40px;
+  font-weight: 300;
+  color: var(--cor-texto);
+  cursor: pointer;
+}
+
+.linha {
+  width: 100%;
+  height: 1px;
+  background-color: var(--cor-borda);
+}
+
+.biblioteca {
+  padding: 10px 20px 10px 20px;
+}
+
+.biblioteca h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+//*Coleções*//
+.opcao-menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 20px;
+}
+
+.esquerda-menu {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.esquerda-menu i {
+  font-size: 30px;
+  color: var(--cor-texto);
+}
+
+.esquerda-menu span {
+  font-size: 25px;
+  font-weight: 100;
+  color: var(--cor-texto);
+}
+
+.direita-menu i {
+  font-size: 20px;
+  color: var(--cor-texto);
+}
+
+//*Ordenar*//
+.ordenar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  cursor: pointer;
+}
+
+.ordenar span {
+  font-size: 18px;
+  color: var(--cor-texto);
+}
+
+.ordenar i {
+  font-size: 22px;
+  color: var(--cor-texto);
+}
+
+//*Card*//
+.livros-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.livro-card {
+  width: 100%;
+  max-width: 150px;
+  margin: 0 auto;
+
+  color: var(--cor-texto);
+}
+
+.capa-livro {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+
+  overflow: hidden;
+  border-radius: 12px;
+
+  background: var(--cor-card);
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.284);
+
+  transition: 0.3s ease;
+}
+
+//*modal de coleções*//
+.overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.3);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 2000;
+}
+
+body.dark .overlay {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.modal-colecao {
+  width: 90%;
+  max-width: 350px;
+
+  max-height: 300px;
+
+  background: var(--cor-card);
+
+  border: 1px solid var(--cor-borda);
+  border-radius: 20px;
+
+  padding: 20px;
+
+  overflow-y: auto;
+  scrollbar-width: none;
+  position: relative;
+}
+
+.topo-modal {
+  position: sticky;
+  top: 0;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding-bottom: 15px;
+
+  background: var(--cor-card);
+
+  z-index: 10;
+}
+
+.topo-modal h2 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--cor-texto);
+}
+
+.topo-modal i {
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--cor-texto);
+}
+
+.colecao-item {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--cor-borda);
+
+  font-size: 16px;
+
+  color: var(--cor-texto);
+
+  cursor: pointer;
+}
+
+.criar {
+  font-weight: 600;
+}
+
+.modal-colecao::-webkit-scrollbar {
+  display: none;
+}
+
+//*adicionar coleção*//
+.nova-colecao {
+  margin-bottom: 10px;
+  animation: aparecer 0.2s ease;
+}
+
+.nova-colecao input {
+  width: 100%;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  font-size: 16px;
+
+  color: var(--cor-texto);
+
+  padding: 15px 0;
+}
+
+.nova-colecao input::placeholder {
+  color: var(--cor-texto-secundario);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.acoes-modal {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.acoes-modal .bi-trash3 {
+  color: #dc3545;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.acoes-modal .bi-trash3:hover {
+  transform: scale(1.1);
+}
+
+.acoes-modal .bi-x-lg {
+  cursor: pointer;
+  color: var(--cor-texto);
+}
+
+// botão add doc
+.botao-flutuante-arquivo {
+  position: fixed;
+
+  width: 58px;
+  height: 58px;
+
+  border-radius: 50%;
+
+  background: rgba(122, 132, 68, 0.35);
+  color: #ffffff;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(186, 192, 146, 0.55);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 26px;
+
+  box-shadow: 0 8px 20px rgba(74, 94, 42, 0.28);
+
+  z-index: 9999;
+
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+}
+
+.botao-flutuante-arquivo i {
+  color: #ffffff;
+  font-size: 26px;
+}
+
+.botao-flutuante-arquivo:active {
+  cursor: grabbing;
+  transform: scale(0.95);
+  background: rgba(122, 132, 68, 0.48);
+  box-shadow: 0 4px 12px rgba(74, 94, 42, 0.35);
+}
+
+body.dark .botao-flutuante-arquivo {
+  background: rgba(186, 192, 146, 0.28);
+  border: 1px solid rgba(186, 192, 146, 0.45);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+body.dark .botao-flutuante-arquivo i {
+  color: #ffffff;
+}
+
+/* Inputs  modal de progresso PDF */
+.modal-pdf .campo-pdf {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  margin-top: 16px;
+}
+
+.modal-pdf .campo-pdf label {
+  font-size: 14px;
+  font-weight: 600;
+
+  color: var(--cor-texto);
+}
+
+.modal-pdf .campo-pdf input {
+  width: 100%;
+
+  padding: 14px 16px;
+
+  border: 1px solid rgba(186, 192, 146, 0.7) !important;
+  border-radius: 16px;
+
+  outline: none !important;
+
+  background: #ffffff !important;
+  color: #222222 !important;
+
+  font-size: 16px;
+  font-weight: 500;
+
+  box-shadow: none;
+
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.modal-pdf .campo-pdf input::placeholder {
+  color: #8a8a8a !important;
+  font-weight: 400;
+}
+
+.modal-pdf .campo-pdf input:focus {
+  border-color: #7b8444 !important;
+
+  box-shadow: 0 0 0 3px rgba(122, 132, 68, 0.22) !important;
+
+  background: #ffffff !important;
+  color: #222222 !important;
+}
+
+/* Input no modo escuro */
+body.dark .modal-pdf .campo-pdf input {
+  background: #2a2a2a !important;
+  color: #ffffff !important;
+
+  border: 1px solid rgba(186, 192, 146, 0.45) !important;
+}
+
+body.dark .modal-pdf .campo-pdf input::placeholder {
+  color: #b8b8b8 !important;
+}
+
+body.dark .modal-pdf .campo-pdf input:focus {
+  border-color: #bac092 !important;
+
+  box-shadow: 0 0 0 3px rgba(186, 192, 146, 0.22) !important;
+
+  background: #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+
+.modal-pdf .campo-pdf input::-webkit-outer-spin-button,
+.modal-pdf .campo-pdf input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.modal-pdf .campo-pdf input[type='number'] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.modal-pdf .btn-salvar-pdf {
+  width: 100%;
+
+  margin-top: 24px;
+  padding: 15px 18px;
+
+  border: none;
+  border-radius: 18px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(122, 132, 68, 0.95),
+    rgba(74, 94, 42, 0.95)
+  );
+
+  color: #ffffff !important;
+
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+
+  cursor: pointer;
+
+  box-shadow: 0 8px 20px rgba(74, 94, 42, 0.28);
+
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease;
+}
+
+.modal-pdf .btn-salvar-pdf:hover {
+  filter: brightness(1.05);
+}
+
+.modal-pdf .btn-salvar-pdf:active {
+  transform: scale(0.97);
+  box-shadow: 0 4px 12px rgba(74, 94, 42, 0.25);
+}
+
+/* Botão no modo escuro */
+body.dark .modal-pdf .btn-salvar-pdf {
+  background: linear-gradient(
+    135deg,
+    rgba(186, 192, 146, 0.95),
+    rgba(122, 132, 68, 0.95)
+  );
+
+  color: #121212 !important;
+
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}

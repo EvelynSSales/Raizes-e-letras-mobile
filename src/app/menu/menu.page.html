@@ -1,0 +1,121 @@
+<ion-content>
+
+  <div class="pagina">
+    <div class="logo-container">
+      <img src="assets/logo.png" alt="Logo">
+    </div>
+
+    <!--header-->
+    <div class="topo-menu" (click)="voltarPagina()">
+
+      <i class="bi bi-arrow-left"></i>
+
+      <h2>Menu</h2>
+
+    </div>
+
+    <div class="linha"></div>
+
+    <div class="opcoes-menu">
+
+      <!--favs-->
+      <div class="item-menu" (click)="abrirFavoritos()">
+        <i class="bi bi-heart"></i>
+        Favoritos
+      </div>
+
+      <!--lendo agr-->
+      <div class="item-menu" (click)="abrirLendoAgora()">
+        <i class="bi bi-book"></i>
+        Lendo Agora
+      </div>
+
+      <!--concluídos-->
+      <div class="item-menu" (click)="abrirConcluidos()">
+        <i class="bi bi-journal-check"></i>
+        Concluídos
+      </div>
+
+      <!--modo escuro/claro-->
+      <div class="item-menu" (click)="alternarTema()">
+        <i [class]="modoEscuro ? 'bi bi-sun-fill' : 'bi bi-moon-fill'"></i>
+        {{ modoEscuro ? 'Modo claro' : 'Modo escuro' }}
+      </div>
+
+      <div class="linha"></div>
+
+      <!--sair-->
+      <div class="item-menu sair" (click)="abrirModalSair()">
+        <i class="bi bi-box-arrow-left"></i>
+        Sair da conta
+      </div>
+
+    </div>
+
+    <!-- modal de sair da conta -->
+    <div 
+      class="overlay"
+      *ngIf="modalSair"
+      (click)="fecharModalSair()"
+    >
+
+      <div 
+        class="modal-sair"
+        (click)="$event.stopPropagation()"
+      >
+
+        <!-- header modal -->
+        <div class="header-modal">
+
+          <h2>Confirmar saída</h2>
+
+          <i 
+            class="bi bi-x-lg"
+            (click)="fecharModalSair()"
+          ></i>
+
+        </div>
+
+        <p>
+          Essa ação é irreversível.
+        </p>
+
+        <!-- checkbox -->
+        <label class="checkbox-area">
+
+          <input 
+            type="checkbox"
+            [(ngModel)]="confirmouSaida"
+          >
+
+          <span>Confirmo sair da conta</span>
+
+        </label>
+
+        <!-- botão de sair -->
+        <button [disabled]="!confirmouSaida" (click)="sairConta()">
+          Sair da conta
+        </button>
+
+      </div>
+
+    </div>
+
+    <!--Footer-->
+    <div class="footer-container">
+
+      <div class="linha-footer"></div>
+
+      <footer class="footer">
+        <a (click)="abrirTermos()">Termos de Uso</a>
+        <span>|</span>
+        <a (click)="abrirPrivacidade()">Privacidade</a>
+        <span>|</span>
+        <a (click)="abrirSobre()">Sobre</a>
+      </footer>
+
+    </div>
+
+  </div>
+
+</ion-content>

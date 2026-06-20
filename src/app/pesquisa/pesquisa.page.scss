@@ -1,0 +1,172 @@
+//*input de busca*//
+.busca-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 16px 24px;
+}
+
+.busca-container input,
+.busca-container button {
+  box-sizing: border-box;
+}
+
+.busca-container input {
+  flex: 1;
+  min-width: 0;
+
+  padding: 10px 14px;
+
+  background: var(--cor-card);
+  color: var(--cor-texto) !important;
+  caret-color: var(--cor-texto);
+
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+
+  font-size: 15px;
+  outline: none;
+}
+
+.busca-container input:focus {
+  border-color: var(--cor-verde-escuro);
+}
+
+.busca-container input::placeholder {
+  color: var(--cor-texto-secundario);
+}
+
+.busca-container button {
+  flex: 0 0 auto;
+
+  background-color: var(--cor-verde-escuro);
+  color: white;
+
+  border: none;
+  border-radius: 15px;
+
+  padding: 10px 14px;
+
+  font-size: 18px;
+
+  cursor: pointer;
+}
+
+//* resultados *//
+.carregando {
+  text-align: center;
+  padding: 20px;
+  color: var(--cor-texto-secundario);
+}
+
+.resultados-container {
+  padding: 0 16px 90px;
+}
+
+.resultado-card {
+  display: flex;
+  gap: 12px;
+
+  padding: 12px 0;
+
+  border-bottom: 1px solid var(--cor-borda);
+
+  img {
+    width: 70px;
+    height: 100px;
+
+    object-fit: cover;
+
+    border-radius: 4px;
+  }
+}
+
+.resultado-info {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0;
+    color: var(--cor-texto);
+  }
+
+  p {
+    font-size: 13px;
+    color: var(--cor-texto-secundario);
+    margin: 0;
+  }
+
+  span {
+    font-size: 12px;
+    color: var(--cor-texto-secundario);
+  }
+}
+
+.btn-adicionar {
+  margin-top: 8px;
+
+  background-color: var(--cor-verde-escuro);
+  color: white;
+
+  border: none;
+  border-radius: 6px;
+
+  padding: 6px 12px;
+
+  font-size: 13px;
+
+  cursor: pointer;
+
+  align-self: flex-start;
+}
+
+.btn-adicionar:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.barra-adicao {
+  width: 100%;
+  height: 6px;
+
+  margin-top: 8px;
+
+  background-color: var(--cor-borda);
+
+  border-radius: 999px;
+
+  overflow: hidden;
+}
+
+.barra-adicao-progresso {
+  height: 100%;
+
+  background-color: var(--cor-verde-escuro);
+
+  border-radius: 999px;
+
+  transition: width 0.25s ease;
+}
+
+.mensagem-adicao {
+  margin: 4px 0 0;
+
+  font-size: 12px !important;
+  color: var(--cor-texto-secundario) !important;
+}
+
+//*Caso não tenha livros*//
+.sem-resultados {
+  text-align: center;
+  padding: 24px;
+  color: var(--cor-texto-secundario);
+}

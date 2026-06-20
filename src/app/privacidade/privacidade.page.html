@@ -1,0 +1,88 @@
+<ion-content (ionScroll)="aoRolarPagina($event)" [scrollEvents]="true">
+
+  <div class="logo-container">
+    <img src="assets/logo.png" alt="Logo">
+  </div>
+
+  <!--header-->
+  <div class="topo-menu" (click)="voltarPagina()">
+    <i class="bi bi-arrow-left"></i>
+    <h2>Política de Privacidade</h2>
+  </div>
+
+  <div class="linha"></div>
+
+  <div class="content-container">
+
+    <section class="privacidade-section">
+
+      <h2 class="privacidade-topic">🌱 Coleta de Informações</h2>
+      <p>
+        O aplicativo Raízes e Letras coleta apenas as informações necessárias para o funcionamento da plataforma, como nome, e-mail e dados relacionados à biblioteca do usuário.
+      </p>
+
+      <h2 class="privacidade-topic">🌱 Uso das Informações</h2>
+      <p>
+        As informações fornecidas pelos usuários são utilizadas exclusivamente para:
+      </p>
+
+      <ul class="privacidade-list">
+        <li>Gerenciar contas e acessos à plataforma;</li>
+        <li>Exibir e organizar os livros cadastrados;</li>
+        <li>Salvar favoritos, coleções e progresso de leitura;</li>
+        <li>Melhorar a experiência de uso do aplicativo;</li>
+        <li>Garantir a segurança e integridade da plataforma.</li>
+      </ul>
+
+      <h2 class="privacidade-topic">🌱 Compartilhamento de Dados</h2>
+      <p>
+        Os dados dos usuários não serão vendidos, alugados ou compartilhados com terceiros sem consentimento, exceto em situações exigidas por lei ou ordem judicial.
+      </p>
+
+      <h2 class="privacidade-topic">🌱 Armazenamento e Segurança</h2>
+      <p>
+        As informações são armazenadas utilizando serviços como Firebase. São adotadas medidas técnicas para proteger os dados contra acessos não autorizados, perdas ou alterações indevidas.
+      </p>
+
+      <h2 class="privacidade-topic">🌱 Cookies</h2>
+      <p>
+        O aplicativo pode utilizar recursos semelhantes a cookies ou armazenamento local para melhorar a navegação, manter sessões ativas e personalizar a experiência do usuário.
+      </p>
+
+      <h2 class="privacidade-topic">🌱 Direitos do Usuário</h2>
+      <p>
+        De acordo com a Lei Geral de Proteção de Dados (LGPD), o usuário pode solicitar:
+      </p>
+
+      <ul class="privacidade-list">
+        <li>Acesso aos seus dados pessoais;</li>
+        <li>Correção de informações incorretas;</li>
+        <li>Exclusão de dados armazenados;</li>
+        <li>Retirada do consentimento, quando aplicável.</li>
+      </ul>
+
+      <h2 class="privacidade-topic">🌱 Alterações nesta Política</h2>
+      <p>
+        Esta Política de Privacidade poderá ser atualizada periodicamente. Recomendamos que o usuário consulte esta página regularmente.
+      </p>
+
+      <h2 class="privacidade-topic">🌱 Contato</h2>
+      <p>
+        Em caso de dúvidas ou solicitações relacionadas à privacidade, entre em contato pelo e-mail: raizeseletras&#64;gmail.com.
+      </p>
+
+    </section>
+
+  </div>
+
+  <!-- scrollar pro topo --> 
+  <div
+    class="btn-topo"
+    *ngIf="mostrarBotaoTopo"
+    (click)="irParaTopo()">
+
+    <i class="bi bi-chevron-up"></i>
+
+  </div>
+
+</ion-content>

@@ -1,0 +1,424 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/* Ionic Dark Mode por classe */
+@import "@ionic/angular/css/palettes/dark.class.css";
+
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+
+// fundo geral da tela
+ion-content {
+  --background: var(--cor-fundo);
+  --padding-bottom: 100px;
+
+  color: var(--cor-texto);
+}
+
+// sem scroll visível
+ion-content::part(scroll) {
+  scrollbar-width: none;
+}
+
+ion-content::part(scroll)::-webkit-scrollbar {
+  display: none;
+}
+
+
+// Logo
+.logo-container {
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+.logo-container img {
+  width: 200px;
+  object-fit: contain;
+}
+
+
+// header
+.topo-menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+}
+
+.topo-menu i {
+  font-size: 24px;
+  color: var(--cor-texto);
+}
+
+.topo-menu h2 {
+  margin: 0;
+
+  font-size: 22px;
+  font-weight: 300;
+
+  color: var(--cor-texto);
+}
+
+.linha {
+  width: 100%;
+  height: 1px;
+  background-color: var(--cor-borda);
+}
+
+
+// cards
+.livros-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.livro-card {
+  width: 100%;
+  max-width: 150px;
+  margin: 0 auto;
+
+  color: var(--cor-texto);
+}
+
+
+// Capa do livro
+.capa-livro {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 2 / 3;
+
+  overflow: hidden;
+  border-radius: 12px;
+
+  background: var(--cor-card);
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.284);
+}
+
+.capa-livro::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background-image: var(--capa-bg);
+  background-size: cover;
+  background-position: center;
+
+  filter: blur(4px);
+  transform: scale(1.15);
+
+  opacity: 0.7;
+}
+
+.capa-livro img {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  display: block;
+}
+
+.info-livro {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 4px 0;
+}
+
+.info-livro span {
+  font-size: 14px;
+  color: var(--cor-texto);
+}
+
+.acoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.acoes i {
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--cor-texto);
+}
+
+.favorito {
+  color: red !important;
+}
+
+
+// caso não tenha livros
+.sem-livro {
+  grid-column: 1 / -1;
+
+  min-height: 50vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  color: var(--cor-texto-secundario);
+}
+
+.sem-livro p {
+  margin: 0;
+  font-size: 16px;
+}
+
+
+// bottom bar
+.rodape {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 90%;
+  max-width: 400px;
+
+  padding: 8px 25px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: rgba(255, 255, 255, 0.25);
+
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid var(--cor-borda);
+
+  border-radius: 25px;
+
+  z-index: 999;
+}
+
+body.dark .rodape {
+  background: rgba(30, 30, 30, 0.75);
+}
+
+.icone-menu i {
+  font-size: 30px;
+  color: var(--cor-texto);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.icone-menu.ativo i {
+  color: var(--cor-verde-escuro);
+}
+
+
+// toast
+.toast-custom {
+  position: fixed;
+
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  z-index: 99999;
+
+  padding: 12px 22px;
+
+  background: rgba(84, 127, 68, 0.35);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  border-radius: 20px;
+
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+
+  animation: toastEntrando 0.3s ease;
+}
+
+@keyframes toastEntrando {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+
+// Modal remover livro
+.overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.25);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 2000;
+}
+
+body.dark .overlay {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.modal-opcoes {
+  width: 90%;
+  max-width: 330px;
+
+  background: var(--cor-card);
+
+  border-radius: 20px;
+
+  padding: 18px;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+
+  animation: aparecer 0.2s ease;
+}
+
+.topo-modal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 12px;
+}
+
+.topo-modal h2 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--cor-texto);
+}
+
+.topo-modal i {
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--cor-texto);
+}
+
+.modal-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px 0;
+
+  font-size: 16px;
+  cursor: pointer;
+
+  color: var(--cor-texto);
+}
+
+.modal-item.remover {
+  color: #dc3545;
+}
+
+.modal-item.remover i {
+  font-size: 20px;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+// ir para o topo
+.btn-topo {
+  position: fixed;
+
+  bottom: 90px;
+  right: 20px;
+
+  width: 45px;
+  height: 45px;
+
+  border-radius: 50%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(122, 132, 68, 0.35);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(186, 192, 146, 0.55);
+
+  color: white;
+
+  cursor: pointer;
+
+  z-index: 9999;
+
+  box-shadow: 0 8px 20px rgba(74, 94, 42, 0.28);
+
+  transition: 0.3s ease;
+}
+
+.btn-topo i {
+  font-size: 24px;
+  color: white;
+}
+
+.btn-topo:hover {
+  transform: scale(1.08);
+}
+
+body.dark .btn-topo {
+  background: rgba(186, 192, 146, 0.28);
+
+  border: 1px solid rgba(186, 192, 146, 0.45);
+
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}

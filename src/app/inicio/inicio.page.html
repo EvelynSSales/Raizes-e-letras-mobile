@@ -1,0 +1,194 @@
+<ion-content (ionScroll)="aoRolarPagina($event)" [scrollEvents]="true">
+
+  <!--header-->
+  <div class="topo">
+    <div class="header">
+      <h2>Olá, {{ nomeUsuario }}</h2>
+      <i class="bi bi-person-circle" (click)="abrirMenu()"></i>
+    </div>
+  </div>
+
+  <div class="linha"></div>
+
+  <div class="biblioteca">
+    <h1>Biblioteca</h1>
+  </div>
+
+  <div class="linha"></div>
+
+  <!--coleções-->
+  <div class="opcao-menu" (click)="abrirColecoes()">
+    <div class="esquerda-menu">
+      <i class="bi bi-text-left"></i>
+      <span>Coleções</span>
+    </div>
+    <div class="direita-menu">
+      <i class="bi bi-chevron-right"></i>
+    </div>
+  </div>
+
+  <div class="linha"></div>
+
+  <!--A/Z-->
+  <div class="ordenar" (click)="alternarOrdem()">
+    <span>Ordenar</span>
+    <i class="bi" [ngClass]="ordemAZ ? 'bi-sort-alpha-down' : 'bi-sort-alpha-up'"></i>
+  </div>
+
+  <!--livros-->
+  <div class="livros-container">
+
+    <div class="livro-card" *ngFor="let livro of livros">
+
+      <div
+        class="capa-livro"
+        (click)="abrirLivro(livro)"
+        [style.--capa-bg]="'url(' + livro.capa + ')'">
+
+        <img
+          [src]="livro.capa"
+          alt="{{ livro.titulo }}"
+          onerror="this.src='assets/logo.png'">
+      </div>
+
+      <div class="info-livro">
+        <span>{{ livro.progresso || 0 }}%</span>
+
+        <div class="acoes">
+          <i
+            class="bi"
+            [ngClass]="livro.favorito ? 'bi-heart-fill favorito' : 'bi-heart'"
+            (click)="toggleFavorito(livro)">
+          </i>
+
+          <i
+            class="bi bi-three-dots-vertical"
+            (click)="abrirModal(livro)">
+          </i>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Modal coleção / opções do livro -->
+  <div class="overlay" *ngIf="modalAberto" (click)="fecharModal()">
+    <div class="modal-colecao" (click)="$event.stopPropagation()">
+
+      <div class="topo-modal">
+        <h2>Adicionar à coleção</h2>
+
+        <div class="acoes-modal">
+          <i class="bi bi-trash3" (click)="removerLivro()"></i>
+          <i class="bi bi-x-lg" (click)="fecharModal()"></i>
+        </div>
+      </div>
+
+      <!-- opção só para PDF -->
+      <div
+        class="colecao-item item-com-icone"
+        *ngIf="livroSelecionado?.tipo === 'pdf'"
+        (click)="abrirModalPaginaPdf(); $event.stopPropagation()">
+
+        <i class="bi bi-pencil"></i>
+        <span>Atualizar página do PDF</span>
+
+      </div>
+
+      <div
+        class="colecao-item"
+        *ngFor="let colecao of colecoes"
+        (click)="adicionarLivroNaColecao(colecao)">
+
+        {{ colecao }}
+
+      </div>
+
+      <div class="nova-colecao" *ngIf="criandoColecao">
+        <input
+        type="text"
+        placeholder="Nome da coleção"
+        [(ngModel)]="novaColecao"
+        enterkeyhint="done"
+        (keydown.enter)="salvarColecao($event)">
+      </div>
+
+      <div class="colecao-item criar" (click)="criandoColecao = true">
+        + Criar nova coleção
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal progresso PDF -->
+  <div class="overlay" *ngIf="modalPaginaPdfAberto" (click)="fecharModalPaginaPdf()">
+    <div class="modal-colecao modal-pdf" (click)="$event.stopPropagation()">
+
+      <div class="topo-modal">
+        <h2>Progresso do PDF</h2>
+        <i class="bi bi-x-lg" (click)="fecharModalPaginaPdf()"></i>
+      </div>
+
+      <div class="campo-pdf">
+        <label>Página onde parou</label>
+        <input
+          type="number"
+          min="1"
+          [(ngModel)]="paginaPdfAtual"
+          placeholder="Ex: 25">
+      </div>
+
+      <div class="campo-pdf">
+        <label>Total de páginas</label>
+        <input
+          type="number"
+          min="1"
+          [(ngModel)]="totalPaginasPdf"
+          placeholder="Ex: 120">
+      </div>
+
+      <button class="btn-salvar-pdf" (click)="salvarPaginaPdf()">
+        Salvar progresso
+      </button>
+
+    </div>
+  </div>
+
+  <!-- bt add doc -->
+  <div
+    class="botao-flutuante-arquivo"
+    [style.left.px]="botaoX"
+    [style.top.px]="botaoY"
+    (pointerdown)="iniciarArraste($event)"
+    (click)="clicarBotaoArquivo()">
+
+    <i class="bi bi-file-earmark-plus"></i>
+  </div>
+
+  <!-- scrollar pro topo -->
+  <div
+    class="btn-topo"
+    *ngIf="mostrarBotaoTopo"
+    (click)="irParaTopo()">
+
+    <i class="bi bi-chevron-up"></i>
+
+  </div>
+
+  <!-- button bar -->
+  <div class="rodape">
+    <div class="icone-menu" (click)="abrirLendoAgora()">
+      <i class="bi bi-book"></i>
+    </div>
+
+    <div class="icone-menu ativo">
+      <i class="bi bi-journal-bookmark-fill"></i>
+    </div>
+
+    <div class="icone-menu" (click)="abrirPesquisa()">
+      <i class="bi bi-search"></i>
+    </div>
+  </div>
+
+</ion-content>

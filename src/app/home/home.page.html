@@ -1,0 +1,78 @@
+<ion-content
+  class="pagina-auth"
+  [class.teclado-ativo]="tecladoAtivo"
+  [fullscreen]="true"
+  [scrollY]="tecladoAtivo">
+
+  <div class="main-container">
+
+    <div class="topo" [class.teclado-ativo]="tecladoAtivo">
+      <h2>Seja bem vindo(a)!</h2>
+      <h3>Faça seu login.</h3>
+      <img src="assets/image.png" alt="Raízes e Letras">
+    </div>
+
+    <div class="formulario" [class.teclado-ativo]="tecladoAtivo">
+
+      <ion-item lines="none">
+        <ion-icon name="mail-outline" slot="start"></ion-icon>
+
+        <ion-input
+          [(ngModel)]="email"
+          type="email"
+          placeholder="E-mail"
+          inputmode="email"
+          enterkeyhint="next"
+          (ionFocus)="aoFocarCampo()">
+        </ion-input>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+
+        <ion-input
+          [(ngModel)]="senha"
+          [type]="mostrarSenha ? 'text' : 'password'"
+          placeholder="Senha"
+          (ionFocus)="aoFocarCampo()"
+          (keyup.enter)="fazerLogin()">
+        </ion-input>
+
+        <ion-icon
+          [name]="mostrarSenha ? 'eye-off-outline' : 'eye-outline'"
+          slot="end"
+          (click)="mostrarSenha = !mostrarSenha">
+        </ion-icon>
+      </ion-item>
+
+      <p class="erro" *ngIf="erroMsg">
+        {{ erroMsg }}
+      </p>
+
+      <div class="btn-login">
+        <ion-button (click)="fazerLogin()">
+          Login
+        </ion-button>
+      </div>
+
+      <div class="google-auth-container">
+        <p>ou continue com:</p>
+
+        <ion-button fill="clear" (click)="loginComGoogle()">
+          <img
+            src="assets/google.png"
+            alt="Entrar com Google"
+            class="google-icon">
+        </ion-button>
+      </div>
+
+      <p class="link-cadastro">
+        Não possui uma conta?
+        <a routerLink="/cadastro">Cadastre-se</a>
+      </p>
+
+    </div>
+
+  </div>
+
+</ion-content>

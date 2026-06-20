@@ -1,0 +1,72 @@
+<ion-content (ionScroll)="aoRolarPagina($event)" [scrollEvents]="true">
+
+  <div class="logo-container">
+    <img src="assets/logo.png" alt="Logo">
+  </div>
+
+  <!--header-->
+  <div class="topo-menu" (click)="voltarPagina()">
+    <i class="bi bi-arrow-left"></i>
+    <h2>Sobre</h2>
+  </div>
+
+  <div class="linha"></div>
+
+  <div class="sobre-container">
+
+    <p class="descricao">
+      Aplicativo desenvolvido como projeto acadêmico para facilitar o acesso à leitura digital,
+      organização de livros, favoritos e acompanhamento de progresso.
+    </p>
+
+    <h2 class="titulo-equipe">Equipe</h2>
+
+    <div class="card-container">
+      <div class="foto neon">
+        <img src="assets/evelyn.png" alt="Evelyn">
+      </div>
+
+      <div class="info">
+        <h2>Evelyn Silva Sales</h2>
+        <p>Curso: ADS</p>
+        <p>Fiquei responsável pela identidade visual, front-end, documentação e revisão do projeto. Também desenvolvi a leitura de PDFs e EPUBs, com navegação, progresso de leitura, modo escuro e importação de arquivos locais.</p>
+      </div>
+    </div>
+
+    <div class="card-container reverse">
+      <div class="foto neon">
+        <img src="assets/jorge.png" alt="Jorge">
+      </div>
+
+      <div class="info">
+        <h2>Jorge Luiz Matias Izidro</h2>
+        <p>Curso: ADS</p>
+        <p>Fui responsável pela integração das APIs, pela lógica dos livros no aplicativo e pelo gerenciamento do banco de dados no Firebase. Também atuei no back-end e na correção de bugs.</p>
+      </div>
+    </div>
+
+    <div class="card-container">
+      <div class="foto neon">
+        <img src="assets/geovanna.png" alt="Geovanna">
+      </div>
+
+      <div class="info">
+        <h2>Geovanna Paz Pinheiro dos Santos</h2>
+        <p>Curso: ADS</p>
+        <p>Fui responsável pela implementação do botão de login com Google na tela inicial do aplicativo.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- scrollar pro topo --> 
+  <div
+    class="btn-topo"
+    *ngIf="mostrarBotaoTopo"
+    (click)="irParaTopo()">
+
+    <i class="bi bi-chevron-up"></i>
+
+  </div>
+
+</ion-content>

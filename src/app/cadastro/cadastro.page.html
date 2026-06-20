@@ -1,0 +1,108 @@
+<ion-content class="pagina-auth" [fullscreen]="true" [scrollY]="false">
+
+  <div class="topo">
+    <h2>Não possui uma conta?</h2>
+    <h3>Faça seu Cadastro.</h3>
+    <img src="assets/image.png" alt="Raízes e Letras">
+  </div>
+
+  <div class="formulario">
+
+    <!--Email-->
+    <ion-item>
+      <ion-icon
+        name="mail-outline"
+        slot="start">
+      </ion-icon>
+
+      <ion-input
+        #inputEmail
+        placeholder="E-mail"
+        type="email"
+        inputmode="email"
+        enterkeyhint="next"
+        [(ngModel)]="email"
+        (keyup.enter)="focarInput(inputUsuario)">
+      </ion-input>
+    </ion-item>
+    
+    <!--Usuário-->
+    <ion-item>
+      <ion-icon
+        name="person-outline"
+        slot="start">
+      </ion-icon>
+
+      <ion-input
+        #inputUsuario
+        placeholder="Nome de Usuário"
+        type="text"
+        enterkeyhint="next"
+        [(ngModel)]="nomeUsuario"
+        (keyup.enter)="focarInput(inputSenha)">
+      </ion-input>
+    </ion-item>
+
+    <!--Senha-->
+    <ion-item>
+      <ion-icon
+        name="lock-closed-outline"
+        slot="start">
+      </ion-icon>
+
+      <ion-input
+        #inputSenha
+        [type]="mostrarSenha ? 'text' : 'password'"
+        placeholder="Senha"
+        enterkeyhint="next"
+        [(ngModel)]="senha"
+        (keyup.enter)="focarInput(inputConfirmarSenha)">
+      </ion-input>
+
+      <ion-icon
+        [name]="mostrarSenha ? 'eye-off-outline' : 'eye-outline'"
+        slot="end"
+        (click)="mostrarSenha = !mostrarSenha">
+      </ion-icon>
+    </ion-item>
+
+    <!--Confirmar Senha-->
+    <ion-item>
+      <ion-icon
+        name="lock-closed-outline"
+        slot="start">
+      </ion-icon>
+
+      <ion-input
+        #inputConfirmarSenha
+        [type]="mostrarConfirmar ? 'text' : 'password'"
+        placeholder="Confirme sua Senha"
+        enterkeyhint="done"
+        [(ngModel)]="confirmarSenha"
+        (keyup.enter)="fazerCadastro()">
+      </ion-input>
+
+      <ion-icon
+        [name]="mostrarConfirmar ? 'eye-off-outline' : 'eye-outline'"
+        slot="end"
+        (click)="mostrarConfirmar = !mostrarConfirmar">
+      </ion-icon>
+    </ion-item>
+
+    <!--Notificação-->
+    <p class="erro" *ngIf="erroMsg">{{ erroMsg }}</p>
+    <p class="sucesso" *ngIf="sucessoMsg">{{ sucessoMsg }}</p>
+
+    <!--Cadastre-se-->
+    <div class="btn-cadastro">
+      <ion-button (click)="fazerCadastro()">Cadastrar-se</ion-button>
+    </div>
+
+    <!--Link-->
+    <p class="link-login">
+      Já possui uma conta? <a routerLink="/home">Faça login</a>
+    </p>
+
+  </div>
+
+</ion-content>
